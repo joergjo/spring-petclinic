@@ -252,6 +252,9 @@
       <plugin>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-maven-plugin</artifactId>
+        <configuration>
+          <imagePlatform>linux/amd64</imagePlatform>
+        </configuration>
         <executions>
           <execution>
             <!-- Spring Boot Actuator displays build-related information
