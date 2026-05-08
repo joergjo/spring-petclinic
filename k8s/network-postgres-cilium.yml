@@ -1,0 +1,13 @@
+apiVersion: "cilium.io/v2"
+kind: CiliumNetworkPolicy
+metadata:
+  name: "allow-postgres"
+spec:
+  endpointSelector:
+    matchLabels:
+      app: demo-db
+  ingress:
+    - toPorts:
+      - ports:
+        - port: "5432"
+          protocol: TCP

@@ -10,6 +10,11 @@ spec:
   selector:
     app: petclinic
 ---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: petclinic
+---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -25,7 +30,9 @@ spec:
     metadata:
       labels:
         app: petclinic
+    
     spec:
+      serviceAccountName: petclinic
       containers:
         - name: workload
           image: joergjo/spring-petclinic-otel:latest

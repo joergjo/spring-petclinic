@@ -7,7 +7,7 @@ type: servicebinding.io/postgresql
 stringData:
   type: "postgresql"
   provider: "postgresql"
-  host: "demo-db"
+  host: "demo-db.postgres"
   port: "5432"
   database: "petclinic"
   username: "user"
@@ -23,7 +23,11 @@ spec:
     - port: 5432
   selector:
     app: demo-db
-
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: demo-db
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -40,6 +44,7 @@ spec:
       labels:
         app: demo-db
     spec:
+      serviceAccountName: demo-db
       containers:
         - image: postgres:18.3
           name: postgresql

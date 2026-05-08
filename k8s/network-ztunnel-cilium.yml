@@ -1,0 +1,11 @@
+apiVersion: "cilium.io/v2"
+kind: CiliumNetworkPolicy
+metadata:
+  name: "allow-ztunnel"
+spec:
+  endpointSelector: {}
+  ingress:
+    - toPorts:
+      - ports:
+        - port: "15008"
+          protocol: TCP
